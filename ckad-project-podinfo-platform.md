@@ -66,10 +66,10 @@ kind create cluster --name ckad --config kind-config.yaml
 ```
 
 ### Tasks
-- [ ] `kubectl get nodes -o wide`: identify the control-plane and both workers.
-- [ ] **Core Concepts revision:** find the control-plane components (`kube-apiserver`, `etcd`, `kube-scheduler`, `kube-controller-manager`) as **static Pods** in `kube-system`. Where do their manifests live on the node? (`docker exec -it ckad-control-plane ls /etc/kubernetes/manifests`)
-- [ ] Which component runs on workers as a process rather than a Pod? (kubelet; check with `docker exec ckad-worker systemctl status kubelet`)
-- [ ] Write 3 sentences in a `NOTES.md` explaining what happens, component by component, when you run `kubectl run nginx --image=nginx`.
+- [x] `kubectl get nodes -o wide`: identify the control-plane and both workers.
+- [x] **Core Concepts revision:** find the control-plane components (`kube-apiserver`, `etcd`, `kube-scheduler`, `kube-controller-manager`) as **static Pods** in `kube-system`. Where do their manifests live on the node? (`docker exec -it ckad-control-plane ls /etc/kubernetes/manifests`)
+- [x] Which component runs on workers as a process rather than a Pod? (kubelet; check with `docker exec ckad-worker systemctl status kubelet`)
+- [x] Write 3 sentences in a `NOTES.md` explaining what happens, component by component, when you run `kubectl run nginx --image=nginx`.
 
 ---
 
