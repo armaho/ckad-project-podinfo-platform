@@ -1,0 +1,8 @@
+apiVersion: v1
+data:
+  PODINFO_CACHE_SERVER: tcp://redis:6379
+  UI_COLOR: '#2a7de1'
+  UI_MESSAGE: Hello from dev but this time updated
+kind: ConfigMap
+metadata:
+  name: podinfo-config

@@ -22,4 +22,20 @@ spec:
         ports:
         - containerPort: 9898
         resources: {}
+        env:
+          - name: PODINFO_UI_MESSAGE
+            valueFrom:
+              configMapKeyRef:
+                name: podinfo-config
+                key: UI_MESSAGE
+          - name: PODINFO_UI_COLOR
+            valueFrom:
+              configMapKeyRef:
+                name: podinfo-config
+                key: UI_COLOR
+          - name: APP_ENV
+            value: dev
+        envFrom:
+          - configMapRef:
+              name: podinfo-config
 status: {}
