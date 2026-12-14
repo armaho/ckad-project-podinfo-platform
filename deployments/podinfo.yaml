@@ -16,6 +16,10 @@ spec:
         app: podinfo
         tier: frontend
     spec:
+      volumes:
+      - name: secret-env
+        secret:
+          secretName: podinfo-secret
       containers:
       - image: ghcr.io/stefanprodan/podinfo:6.7.1
         name: podinfo
@@ -35,6 +39,15 @@ spec:
                 key: UI_COLOR
           - name: APP_ENV
             value: dev
+          - name: APP_API_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: podinfo-secret
+                key: API_TOKEN
+        volumeMounts:
+        - name: secret-env
+          readOnly: true
+          mountPath: "/etc/secrets"
         envFrom:
           - configMapRef:
               name: podinfo-config
