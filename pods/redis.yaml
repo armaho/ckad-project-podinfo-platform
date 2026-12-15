@@ -11,4 +11,11 @@ spec:
     name: redis
     ports:
     - containerPort: 6379
+    args: ["--requirepass", "$(REDIS_PASSWORD)"]
+    env:
+    - name: REDIS_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: redis-secret
+          key: REDIS_PASSWORD
   restartPolicy: Always

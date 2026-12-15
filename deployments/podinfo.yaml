@@ -22,6 +22,28 @@ spec:
           secretName: podinfo-secret
       serviceAccountName: podinfo-sa
       automountServiceAccountToken: false
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: disk
+                operator: In
+                values: [ssd, hdd]
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 80
+            preference:
+              matchExpressions:
+              - key: disk
+                operator: In
+                values: [ssd]
+          - weight: 1
+            preference:
+              matchExpressions:
+              - key: disk
+                operator: In
+                values: [hdd]
+
       containers:
       - image: ghcr.io/stefanprodan/podinfo:6.7.1
         name: podinfo

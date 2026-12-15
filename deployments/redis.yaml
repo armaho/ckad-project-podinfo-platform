@@ -21,3 +21,5 @@ spec:
       - image: redis:7-alpine
         name: redis
         resources: {}
+      nodeSelector: 
+        disk: ssd
