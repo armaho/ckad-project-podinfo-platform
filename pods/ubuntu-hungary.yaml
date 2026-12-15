@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: hungry
+  name: hungry
+spec:
+  containers:
+  - command:
+    - sleep
+    - "3600"
+    image: ubuntu
+    name: hungry
+    resources: 
+      requests:
+        cpu: 100
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}

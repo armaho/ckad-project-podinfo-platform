@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: podinfo
+  name: podinfo-qos-guaranteed
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: podinfo
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: podinfo
+        tier: frontend
+    spec:
+      volumes:
+      - name: secret-env
+        secret:
+          secretName: podinfo-secret
+      containers:
+      - image: ghcr.io/stefanprodan/podinfo:6.7.1
+        name: podinfo
+        ports:
+        - containerPort: 9898
+        resources:
+          requests:
+            memory: 128Mi
+            cpu: 200m
+          limits:
+            memory: 128Mi
+            cpu: 200m
+        env:
+          - name: PODINFO_UI_MESSAGE
+            valueFrom:
+              configMapKeyRef:
+                name: podinfo-config
+                key: UI_MESSAGE
+          - name: PODINFO_UI_COLOR
+            valueFrom:
+              configMapKeyRef:
+                name: podinfo-config
+                key: UI_COLOR
+          - name: APP_ENV
+            value: dev
+          - name: APP_API_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: podinfo-secret
+                key: API_TOKEN
+        volumeMounts:
+        - name: secret-env
+          readOnly: true
+          mountPath: "/etc/secrets"
+        envFrom:
+          - configMapRef:
+              name: podinfo-config
+status: {}

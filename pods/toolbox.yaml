@@ -16,6 +16,13 @@ spec:
     - name: config
       mountPath: "/config"
       readOnly: true
+    securityContext:
+      runAsUser: 1000
+      runAsNonRoot: true
+      readOnlyRootFilesystem: true
+    volumeMounts:
+    - mountPath: /tmp
+      name: tmp
   volumes:
   - name: config
     configMap:
@@ -23,6 +30,8 @@ spec:
       items:
       - key: "app.properties"
         path: "app.properties"
+  - name: tmp
+    emptyDir: {}
   dnsPolicy: ClusterFirst
   restartPolicy: Always
 status: {}

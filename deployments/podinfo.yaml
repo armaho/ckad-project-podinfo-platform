@@ -20,12 +20,27 @@ spec:
       - name: secret-env
         secret:
           secretName: podinfo-secret
+      serviceAccountName: podinfo-sa
+      automountServiceAccountToken: false
       containers:
       - image: ghcr.io/stefanprodan/podinfo:6.7.1
         name: podinfo
         ports:
         - containerPort: 9898
-        resources: {}
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          runAsUser: 100
+          capabilities:
+            drop:
+              - ALL
+        resources:
+          requests:
+            memory: 64Mi
+            cpu: 50m
+          limits:
+            memory: 128Mi
+            cpu: 200m
         env:
           - name: PODINFO_UI_MESSAGE
             valueFrom:
